@@ -1,3 +1,6 @@
+
+// A child of media that adds an artist a publisher and a duration 
+
 #ifndef MUSIC_H
 #define MUSIC_H
 

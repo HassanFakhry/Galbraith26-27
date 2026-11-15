@@ -1,3 +1,5 @@
+// Defines the methods declared in movie.h
+
 #include "Movie.h"
 #include <iostream>
 #include <cstring>

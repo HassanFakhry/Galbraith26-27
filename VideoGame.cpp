@@ -1,3 +1,5 @@
+// Defines the methods declared in videogame.h
+
 #include "VideoGame.h"
 #include <iostream>
 #include <cstring>

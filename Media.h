@@ -1,3 +1,5 @@
+// Every type of media inherits from this, it holds the fields they all share
+
 #ifndef MEDIA_H // Header Guards
 #define MEDIA_H // Header Guards 
 

@@ -1,3 +1,5 @@
+// Defines the methods declared in music.h
+
 #include "Music.h"
 #include <iostream>
 #include <cstring>

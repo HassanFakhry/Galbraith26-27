@@ -1,3 +1,5 @@
+// defines the methods declared in Media.h
+
 #include "Media.h"
 #include <iostream>
 #include <cstring>

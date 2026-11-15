@@ -1,3 +1,4 @@
+// A child of media that adds a publisher and a rating out of 10
 #ifndef VIDEOGAMES_H
 #define VIDEOGAMES_H
 

@@ -1,3 +1,6 @@
+
+// A child of media that adds a director a duration and a rating out of 10
+
 #ifndef MOVIE_H
 #define MOVIE_H
 
