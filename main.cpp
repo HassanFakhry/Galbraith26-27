@@ -29,19 +29,34 @@ int main() {
 	cout << "Give your title, year aswell as ";
 	if (topic == 'G') {
 	  cout << "Publisher, and rating." << endl;
+	  char title[100];
+	  int year;
+	  char publisher[100];
+	  int rating;
+	  cin >> title >> year >> publisher >> rating;
+	  database.push_back(new VideoGame(title, year, publisher, rating));
 	}
 	if (topic == 'M') {
 	  cout << "Artist, duration, and publisher" << endl;
+	  char title[100];
+	  int year;
+	  char artist[100];
+	  int duration;
+	  char publisher[100];
+	  cin >> title >> year >> artist >> duration >> publisher;
+	  database.push_back(new Music(title, year, artist, duration, publisher));
 	}
 	if (topic == 'm') {
-	  cout << "direcor and rating" << endl;
+	  cout << "director, duration, and rating" << endl;
+	  char title[100];
+	  int year;
+	  char director[100];
+	  int duration;
+	  int rating;
+	  cin >> title >> year >> director >> duration >> rating;
+	  database.push_back(new Movie(title, director, year, duration, rating));
 	}
-
-	
- 
-	
-        
-	
+	cout << "Added!" << endl;
 
     }
 
