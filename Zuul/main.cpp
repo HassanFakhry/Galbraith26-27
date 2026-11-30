@@ -17,8 +17,23 @@ int main() {
     
     Room* dropship = new Room("Dropship");
     Room* lab = new Room("Lab");
+    Room* dropship = new Room("Dropship");
+    Room* storage = new Room("Storage");
+    Room* lab = new Room("Laboratory");
+    Room* upperDecontam = new Room("Upper Decontam");
+    Room* specimen = new Room("Specimen");
+    Room* lowerDecontam = new Room("Lower Decontam");
+    Room* admin = new Room("Admin");
+    Room* office = new Room("Office");
+    Room* vitals = new Room("Vitals");
+    Room* weapons = new Room("Weapons");
+    Room* communications = new Room("Communications");
+    Room* o2 = new Room("O2");
+    Room* boiler = new Room("Boiler");
+    Room* tree = new Room("Tree");
+    Room* security = new Room("Security");
+    Room* electrical = new Room("Electrical");
 
-    
     Room* currentRoom = dropship;
     
     cout << currentRoom->getDescription() << endl;
