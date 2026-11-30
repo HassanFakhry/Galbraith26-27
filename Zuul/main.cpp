@@ -4,7 +4,7 @@
 using namespace std;
 
 int main() {
-    char lab_description[500] = "Welcome to Polus!\n\n"
+  cout << "Welcome to Polus!\n\n"
         " Your mission is to deliver the items to the correct rooms, then use the call command to commense an Emergency Meeting and vote out the Impostor!\n"
         " - Medkit -> Vitals\n"
         " - Oxygen Tank -> Boiler\n"
@@ -12,9 +12,16 @@ int main() {
         " - Radio -> Security\n"
         " - Wrench -> Tree\n"
         "Type 'inventory' to see what you are carrying\n"
-        "Type 'help' if you need help.";
+    "Type 'help' if you need help." << endl;
 
-    Room lab(lab_description);
-    cout << lab.getDescription() << endl;
+    
+    Room* dropship = new Room("Dropship");
+    Room* lab = new Room("Lab");
+
+    
+    Room* currentRoom = dropship;
+    
+    cout << currentRoom->getDescription() << endl;
     return 0;
+
 }

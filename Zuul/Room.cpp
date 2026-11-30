@@ -1,3 +1,4 @@
+
 // Room.cpp
 // Defines the methods declared in Room.h
 #include "Room.h"
@@ -6,7 +7,7 @@
 
 using namespace std;
 
-Room::Room(char user_description[300]) {
+Room::Room(const char* user_description) {
   strcpy(description, user_description);
 }
 
