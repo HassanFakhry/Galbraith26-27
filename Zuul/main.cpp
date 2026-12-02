@@ -14,9 +14,7 @@ int main() {
         "Type 'inventory' to see what you are carrying\n"
     "Type 'help' if you need help." << endl;
 
-    
-    Room* dropship = new Room("Dropship");
-    Room* lab = new Room("Lab");
+
     Room* dropship = new Room("Dropship");
     Room* storage = new Room("Storage");
     Room* lab = new Room("Laboratory");
@@ -35,8 +33,14 @@ int main() {
     Room* electrical = new Room("Electrical");
 
     Room* currentRoom = dropship;
+    dropship->setExit("south", storage);
+    storage->setExit("north", dropship);
+
+    currentRoom = dropship->getExit("south");
     
     cout << currentRoom->getDescription() << endl;
+
+    
     return 0;
 
 }

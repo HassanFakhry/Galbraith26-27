@@ -14,3 +14,17 @@ Room::Room(const char* user_description) {
 char* Room::getDescription() {
   return description;
 }
+
+void Room::setExit(const char* direction, Room* neighbor) {
+  exits[direction] = neighbor;
+}
+
+Room* Room::getExit(const char* direction) {
+  Room* next = exits[direction];
+  return next;
+}
+
+
+
+
+
