@@ -24,6 +24,13 @@ Room* Room::getExit(const char* direction) {
   return next;
 }
 
+Room* Room::getAllExits() {
+  cout << "Your current exits are" << endl;
+  for (const auto& key : std::views::keys(myMap)) { 
+      std::cout << key << "\n"; 
+  }
+  // i copied this from ai overview (the const auto line)
+}
 
 
 
