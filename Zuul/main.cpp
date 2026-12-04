@@ -95,7 +95,7 @@ int main() {
     char command[100];
   
     while (game) {
-
+        cout << " <<<< " << endl;
         cout << "Type a direction, go bro. " << endl;
         cin >> command;
         currentRoom->getAllExits();   
@@ -137,6 +137,9 @@ int main() {
           cout << "invalid command" << endl;
           cout << "(debugging, make sure u type with proper capitalization, as there is no fix rn" << endl;
         }
+
+        cout << " <<<< " << endl;
+
 
 
     }
