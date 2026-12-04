@@ -96,7 +96,6 @@ int main() {
   
     while (game) {
         cout << " <<<< " << endl;
-        cout << "Type a direction, go bro. " << endl;
         cin >> command;
         currentRoom->getAllExits();   
       
