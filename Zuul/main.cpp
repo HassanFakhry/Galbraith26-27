@@ -16,23 +16,22 @@ int main() {
     "Type 'help' if you need help." << endl;
 
     bool game = true;
-    Room* dropship = new Room("Dropship");
-    Room* storage = new Room("Storage");
-    Room* lab = new Room("Laboratory");
-    Room* upperDecontam = new Room("Upper Decontam");
-    Room* specimen = new Room("Specimen");
-    Room* lowerDecontam = new Room("Lower Decontam");
-    Room* admin = new Room("Admin");
-    Room* office = new Room("Office");
-    Room* vitals = new Room("Vitals");
-    Room* weapons = new Room("Weapons");
-    Room* communications = new Room("Communications");
-    Room* o2 = new Room("O2");
-    Room* boiler = new Room("Boiler");
-    Room* tree = new Room("Tree");
-    Room* security = new Room("Security");
-    Room* electrical = new Room("Electrical");
-
+    Room* dropship = new Room("the Dropship. Ice coats the metal floor and the engines tick as they cool. This is where your mission began.");
+    Room* storage = new Room("Storage. Supply crates are stacked in uneven towers. Some are broken open, their contents scattered across the floor.");
+    Room* lab = new Room("Laboratory. Benches are covered in strange experiments, broken vials, and scientific equipment.");
+    Room* upperDecontam = new Room("Upper Decontamination. A final cleansing chamber hums as the airlock prepares you for the lab.");
+    Room* specimen = new Room("Specimen Room. Alien samples float inside glass containers. The air feels heavy and unsettling.");
+    Room* lowerDecontam = new Room("Lower Decontamination. The doors seal shut as disinfectant sprays from the ceiling in a thick mist.");
+    Room* admin = new Room("Admin. Tables are covered in maps, access cards, and paperwork. This room feels important - and dangerous.");
+    Room* office = new Room("Office. A quiet room with desks and chairs. In the center sits a large red emergency button.");
+    Room* vitals = new Room("Vitals. Medical monitors beep steadily, displaying the life signs of every crewmate on the station.");
+    Room* weapons = new Room("Weapons. Targeting systems and controls surround a massive cannon aimed at the sky above the planet.");
+    Room* communications = new Room("Communications. Radios crackle with static and blinking panels attempt to reach someone far away.");
+    Room* o2 = new Room("Oxygen. Pressurized tanks line the walls, and warning lights flash softly, reminding you how fragile survival is.");
+    Room* boiler = new Room("Boiler. Steam hisses from massive pipes and heat radiates through the room, a stark contrast to Polus's frozen surface.");
+    Room* tree = new Room("The Tree Room. A massive artificial tree glows softly, circulating oxygen throughout the base.");
+    Room* security = new Room("Security. Camera monitors show empty hallways and silent rooms. Someone was watching not long ago.");
+    Room* electrical = new Room("Electrical. Exposed wires spark and lights flicker overhead. The low hum of power fills the room with tension.");
     Room* currentRoom = dropship;
     // dropship
     dropship->setExit("south", storage);
