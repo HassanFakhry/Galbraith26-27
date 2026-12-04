@@ -96,13 +96,13 @@ int main() {
     while (game) {
 
         cout << "Type a direction, go bro. " << endl;
-        cin >> direction;
+        cin >> commmand;
 
-        if (strcmp(direction, "QUIT") == 0) {
+        if (strcmp(command, "QUIT") == 0) {
             game = false;
         }
-        else {
-
+        else if (strcmp(command, "go) == 0) {
+            cin >> direction;
             Room* next = currentRoom->getExit(direction);
 
             if (next == NULL) {
