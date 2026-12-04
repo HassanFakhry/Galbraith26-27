@@ -98,8 +98,8 @@ int main() {
 
         cout << "Type a direction, go bro. " << endl;
         cin >> command;
-        cout << currentRoom->getAllExits();
-        
+        currentRoom->getAllExits();   
+      
         if (strcmp(command, "QUIT") == 0) {
             game = false;
         }
