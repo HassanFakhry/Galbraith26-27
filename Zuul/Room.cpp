@@ -4,6 +4,7 @@
 #include "Room.h"
 #include <iostream>
 #include <cstring>
+#include <ranges>
 
 using namespace std;
 
@@ -24,9 +25,9 @@ Room* Room::getExit(const char* direction) {
   return next;
 }
 
-Room* Room::getAllExits() {
+void Room::getAllExits() {
   cout << "Your current exits are" << endl;
-  for (const auto& key : std::views::keys(myMap)) { 
+  for (const auto& key : std::views::keys(exits)) { 
       std::cout << key << "\n"; 
   }
   // i copied this from ai overview (the const auto line)
