@@ -25,6 +25,7 @@ class Room {
   char* getDescription();
   void setExit(const char* direction, Room* neighbor);
   Room* getExit(const char* direction);
+  void getAllExits();
 };
 
 #endif
