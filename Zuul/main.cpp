@@ -92,16 +92,18 @@ int main() {
     lab->setExit("south", upperDecontam);
 
     char direction[100];
-
+    char command[100];
+  
     while (game) {
 
         cout << "Type a direction, go bro. " << endl;
         cin >> command;
-
+        
         if (strcmp(command, "QUIT") == 0) {
             game = false;
         }
         else if (strcmp(command, "go") == 0) {
+            char direction[100];
             cin >> direction;
             Room* next = currentRoom->getExit(direction);
 
