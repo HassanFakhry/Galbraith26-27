@@ -117,6 +117,11 @@ int main() {
         
         }
 
+        else {
+          cout << "invalid command" << endl;
+          cout << "(debugging, make sure u type with proper capitalization, as there is no fix rn" << endl;
+        }
+
 
     }
 
