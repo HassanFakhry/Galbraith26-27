@@ -117,6 +117,21 @@ int main() {
         
         }
 
+        else if (strcmp(command, "help") == 0) {
+            cout << "You are lost. You are alone. You wander" << endl;
+            cout << "around the Polus.." << endl;
+            cout << endl;
+            cout << "Your command words are:" << endl;
+            cout << "go" << endl;
+            cout << "quit" << endl;
+            cout << "help" << endl;
+            cout << "inventory" << endl;
+            cout << "take" << endl;
+            cout << "drop" << endl;
+            cout << "call" << endl;
+              
+        }
+
         else {
           cout << "invalid command" << endl;
           cout << "(debugging, make sure u type with proper capitalization, as there is no fix rn" << endl;
