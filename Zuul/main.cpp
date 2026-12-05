@@ -34,6 +34,13 @@ int main() {
     Room* electrical = new Room("Electrical. Exposed wires spark and lights flicker overhead. The low hum of power fills the room with tension.");
     Room* currentRoom = dropship;
     vector<Item> inventory;
+    int tasksDone = 0;
+    bool medkitDone = false;
+    bool oxygenDone = false;
+    bool keycardDone = false;
+    bool radioDone = false;
+    bool wrenchDone = false;
+
     // dropship
     dropship->setExit("south", storage);
     storage->setExit("north", dropship);
@@ -173,6 +180,39 @@ int main() {
             char currentItem[50];
             cin >> currentItem;
             bool found = false;
+            
+                if (strcmp(currentItem, "keycard") == 0 && currentRoom == office && !keycardDone) { 
+                    keycardDone = true;
+                    tasksDone++;
+                    cout << "Great Job, you delivered the Key Card! " << tasksDone << "/5 tasks completed!" << endl;
+                }
+                if (strcmp(currentItem, "oxygen_tank") == 0 && currentRoom == boiler && !oxygenDone) {
+                    oxygenDone = true;
+                    tasksDone++;
+                    cout << "Good job! You delivered the Oxygen Tank! " << tasksDone << "/5 tasks completed!" << endl;
+                }
+
+                if (strcmp(currentItem, "medkit") == 0 && currentRoom == vitals && !medkitDone) {
+                    medkitDone = true;
+                    tasksDone++;
+                    cout << "Great job! You delivered the Medkit! " << tasksDone << "/5 tasks completed!" << endl;
+                }
+
+                if (strcmp(currentItem, "radio") == 0 && currentRoom == security && !radioDone) {
+                    radioDone = true;
+                    tasksDone++;
+                    cout << "Well done! You delivered the Radio! " << tasksDone << "/5 tasks completed!" << endl;
+                }
+
+                if (strcmp(currentItem, "wrench") == 0 && currentRoom == tree && !wrenchDone) {
+                    wrenchDone = true;
+                    tasksDone++;
+                    cout << "Nice! You delivered the Wrench! " << tasksDone << "/5 tasks completed!" << endl;
+                }
+
+                if (tasksDone == 5) {
+                    cout << "All tasks completed, go to the Office now, and call the button to vote out the Impostor!" << endl;
+                }
 
             for (int i = 0; i < inventory.size(); i++) {
                 if (strcmp(currentItem, inventory[i].name) == 0) { 
@@ -181,8 +221,17 @@ int main() {
                     found = true;
                     break;
         
-                }
+                }   
+                // This is about to be very ugly code, but im too lazy to make another struct, so im going to js keep it like this with repeated code,
+                // I honestly care more about code working and I use structs/classes once its irrational to keep going multple multiple times if its like 100 times, 
+                // But is it not more time effective to js copy the same code only five times than make a struct?
+                // So yeah, repeated.
+
+
+
             }
+
+            
             if (!found) cout << "Scallywag, you don't have no item!" << endl;
             else cout << "Succesfully removed item, scallywag." << endl;
             
