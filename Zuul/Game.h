@@ -2,8 +2,7 @@
 #define GAME
 
 class Game {
-
-
+  
  public:
   char introduction[300];
   

@@ -3,7 +3,7 @@
 
 #ifndef ROOM_H
 #define ROOM_H
-
+#include <vector>
 #include <map>
 #include <cstring>
 
@@ -13,6 +13,11 @@ struct cstrCompare {
     return strcmp(a, b) < 0;
   }
 };
+
+struct Item {
+  char name[50];
+};
+
 
 class Room {
  public:
@@ -26,6 +31,12 @@ class Room {
   void setExit(const char* direction, Room* neighbor);
   Room* getExit(const char* direction);
   void getAllExits();
+  std::vector<Item> items;
+  void addItem(const char* itemName);
+  void removeItem(const char* itemName);
+  void printItems();
+  bool hasItem(const char* itemName);
+
 };
 
 #endif

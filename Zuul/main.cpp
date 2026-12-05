@@ -33,6 +33,7 @@ int main() {
     Room* security = new Room("Security. Camera monitors show empty hallways and silent rooms. Someone was watching not long ago.");
     Room* electrical = new Room("Electrical. Exposed wires spark and lights flicker overhead. The low hum of power fills the room with tension.");
     Room* currentRoom = dropship;
+    vector<Item> inventory;
     // dropship
     dropship->setExit("south", storage);
     storage->setExit("north", dropship);
@@ -91,13 +92,25 @@ int main() {
     upperDecontam->setExit("north", lab);
     lab->setExit("south", upperDecontam);
 
+    lab->addItem("medkit");
+    o2->addItem("oxygen_tank");
+    admin->addItem("keycard");
+    communications->addItem("radio");
+    electrical->addItem("wrench");
+
     char direction[100];
     char command[100];
   
     while (game) {
+        cout << currentRoom -> getDescription() << endl;
+        currentRoom->getAllExits();   
+        cout << endl;
+        cout << "The rooms items are: " << endl;
+
+        currentRoom->printItems();
+
         cout << " <<<< " << endl;
         cin >> command;
-        currentRoom->getAllExits();   
       
         if (strcmp(command, "QUIT") == 0) {
             game = false;
@@ -105,14 +118,15 @@ int main() {
         else if (strcmp(command, "go") == 0) {
             char direction[100];
             cin >> direction;
-            Room* next = currentRoom->getExit(direction);
 
+        
+            Room* next = currentRoom->getExit(direction);
+    
             if (next == NULL) {
                 cout << "There is no door!" << endl;
             }
             else {
                 currentRoom = next;
-                cout << currentRoom->getDescription() << endl;
             }
         
         }
@@ -130,6 +144,33 @@ int main() {
             cout << "drop" << endl;
             cout << "call" << endl;
               
+        }
+
+        else if (strcmp(command, "take") == 0) {
+            char currentItem[50];
+            cin >> currentItem;
+
+            if (currentRoom -> hasItem(currentItem)) {
+
+                Item newItem;
+                strcpy(newItem.name, currentItem);
+
+                currentRoom -> removeItem(currentItem);
+                inventory.push_back(newItem);
+
+                
+
+                cout << "You have taken the " << currentItem << endl;   
+
+            }
+
+            else {
+                cout << "Scallywag, there is no item!" << endl;
+            }
+        }
+
+        else if (strcmp(command, "inventory")) {
+                
         }
 
         else {
