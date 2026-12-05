@@ -1,7 +1,7 @@
 #include <iostream>
 #include "Room.h"
 #include <cstring>
-
+#include <unistd.h> // had to look this up to find how to run (sleep)
 using namespace std;
 
 int main() {
@@ -180,8 +180,30 @@ int main() {
             char currentItem[50];
             cin >> currentItem;
             bool found = false;
+        
+
+            for (int i = 0; i < inventory.size(); i++) {
+                if (strcmp(currentItem, inventory[i].name) == 0) { 
+                    inventory.erase(inventory.begin() + i);
+                    currentRoom -> addItem(currentItem);
+                    found = true;
+                    break;
+        
+                }   
+                // This is about to be very ugly code, but im too lazy to make another struct, so im going to js keep it like this with repeated code,
+                // I honestly care more about code working and I use structs/classes once its irrational to keep going multple multiple times if its like 100 times, 
+                // But is it not more time effective to js copy the same code only five times than make a struct?
+                // So yeah, repeated.
+
+
+
+            }
+
             
-                if (strcmp(currentItem, "keycard") == 0 && currentRoom == office && !keycardDone) { 
+            if (!found) cout << "Scallywag, you don't have no item!" << endl;
+            else { 
+
+                                if (strcmp(currentItem, "keycard") == 0 && currentRoom == office && !keycardDone) { 
                     keycardDone = true;
                     tasksDone++;
                     cout << "Great Job, you delivered the Key Card! " << tasksDone << "/5 tasks completed!" << endl;
@@ -213,27 +235,8 @@ int main() {
                 if (tasksDone == 5) {
                     cout << "All tasks completed, go to the Office now, and call the button to vote out the Impostor!" << endl;
                 }
-
-            for (int i = 0; i < inventory.size(); i++) {
-                if (strcmp(currentItem, inventory[i].name) == 0) { 
-                    inventory.erase(inventory.begin() + i);
-                    currentRoom -> addItem(currentItem);
-                    found = true;
-                    break;
-        
-                }   
-                // This is about to be very ugly code, but im too lazy to make another struct, so im going to js keep it like this with repeated code,
-                // I honestly care more about code working and I use structs/classes once its irrational to keep going multple multiple times if its like 100 times, 
-                // But is it not more time effective to js copy the same code only five times than make a struct?
-                // So yeah, repeated.
-
-
-
             }
 
-            
-            if (!found) cout << "Scallywag, you don't have no item!" << endl;
-            else cout << "Succesfully removed item, scallywag." << endl;
             
         }
 
@@ -246,6 +249,44 @@ int main() {
                 for (int i = 0; i < inventory.size(); i++) {
                     cout << inventory[i].name << endl;
                 }
+            }
+        }
+
+        else if (strcmp(command, "call") == 0) {
+            if (currentRoom == office && tasksDone == 5) {
+                game = false;
+                // Ported directly from the python version, copy pasted.
+                cout << "You called a meeting!" << endl;
+                sleep(1);
+                cout << "You scan the room. You see Sherjil Khan, Ethan Trinh, Archith Rajesh, Brandon Ma, and Mr. Galbraith." << endl;
+                sleep(3);
+                cout << "Seeing your five completed tasks, you feel a surge of power, giving you a supernatural sense to detect the Impostor." << endl;
+                sleep(3);
+                cout << "The Impostor has been your teacher all along! As you gaze into Mr. Galbraith's eyes, they flash red." << endl;
+                sleep(1);
+                cout << "You hold the power... who do you want to eject?" << endl;
+                sleep(1);
+                cout << "Sherjil Khan" << endl;
+                sleep(1);
+                cout << "Mr. Galbraith" << endl;
+                sleep(1);
+                cout << "Ethan Trinh" << endl;
+                sleep(1);
+                cout << "Archith Rajesh" << endl;
+                sleep(1);
+                cout << "Brandon Ma" << endl;
+
+                char vote[100];
+                cout << endl << "Who do you want to eject? ";
+                cin >> vote;
+
+                cout << endl << "It didn't matter who you ejected, they were all Impostors. You die." << endl;
+                sleep(4);
+                cout << "Congratulations. You have beaten Polus" << endl;                
+            }
+
+            else {
+                cout << "Nothing happens, you need all 5 tasks done, and to be in the office." << endl;
             }
         }
 
