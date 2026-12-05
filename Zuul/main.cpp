@@ -102,7 +102,7 @@ int main() {
     char command[100];
   
     while (game) {
-        cout << currentRoom -> getDescription() << endl;
+        cout << "You are in " << currentRoom -> getDescription() << endl;
         currentRoom->getAllExits();   
         cout << endl;
         cout << "The rooms items are: " << endl;
@@ -168,9 +168,36 @@ int main() {
                 cout << "Scallywag, there is no item!" << endl;
             }
         }
+        
+        else if (strcmp(command, "drop") == 0) {
+            char currentItem[50];
+            cin >> currentItem;
+            bool found = false;
 
-        else if (strcmp(command, "inventory")) {
-                
+            for (int i = 0; i < inventory.size(); i++) {
+                if (strcmp(currentItem, inventory[i].name) == 0) { 
+                    inventory.erase(inventory.begin() + i);
+                    currentRoom -> addItem(currentItem);
+                    found = true;
+                    break;
+        
+                }
+            }
+            if (!found) cout << "Scallywag, you don't have no item!" << endl;
+            else cout << "Succesfully removed item, scallywag." << endl;
+            
+        }
+
+        else if (strcmp(command, "inventory") == 0) {
+            if (inventory.size() == 0 ) {
+                cout << "You have no items" << endl;
+            }
+            else {
+                cout << "You have:" << endl;
+                for (int i = 0; i < inventory.size(); i++) {
+                    cout << inventory[i].name << endl;
+                }
+            }
         }
 
         else {
