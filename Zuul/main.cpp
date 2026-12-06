@@ -1,4 +1,4 @@
-  // Hassan Fakhry 
+// Hassan Fakhry 
   // Finalized on Sunday Dec 6 2026
   // Zuul game -- Main Class
   // In this game the player needs to find all 5 items by searching the map, drop them in their corresponding goal locations as stated, and then call the emegrency meeting button.
@@ -126,7 +126,7 @@ int main() { // Welcome message, main
         cout << "You are in " << currentRoom -> getDescription() << endl;
         currentRoom->getAllExits();   
         cout << endl;
-        cout << "The rooms items are: " << endl;
+        cout << "Items in this room:" << endl;
 
         currentRoom->printItems();
 
@@ -135,7 +135,7 @@ int main() { // Welcome message, main
 
       // it prompts them to type in a command, and we split it with cin, since cin only takes until white space.
       
-        if (strcmp(command, "QUIT") == 0) { // if they say quit, then the game is false,
+        if (strcmp(command, "quit") == 0 || strcmp(command, "QUIT") == 0) { // if they say quit, then the game is false, accepts either capitalization
             game = false;
         }
         else if (strcmp(command, "go") == 0) { // if they go, we take in their direction, and set the exit to that with roomclass,
@@ -215,9 +215,10 @@ int main() { // Welcome message, main
 
             
             if (!found) cout << "Scallywag, you don't have no item!" << endl;
-            else { 
+            else {
+                cout << "Succesfully removed item, scallywag." << endl;
 
-                                if (strcmp(currentItem, "keycard") == 0 && currentRoom == office && !keycardDone) { 
+                if (strcmp(currentItem, "keycard") == 0 && currentRoom == office && !keycardDone) { 
                     keycardDone = true;
                     tasksDone++;
                     cout << "Great Job, you delivered the Key Card! " << tasksDone << "/5 tasks completed!" << endl;
