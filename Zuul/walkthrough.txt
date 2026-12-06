@@ -1,8 +1,8 @@
 POLUS - WALKTHROUGH
 Hassan Fakhry
 
-The goal: deliver all 5 items to their correct rooms, then go to the
-Office and type "call" to start the Emergency Meeting.
+Goal: deliver all 5 items to their correct rooms, then go to the Office
+and type "call" to start the Emergency Meeting.
 
 Deliveries:
   medkit       -> Vitals
@@ -20,9 +20,7 @@ Items start in:
 
 You start in the Dropship.
 
-
 FULL WINNING SEQUENCE
-Type these commands in this order. Comments on the right are not typed.
 
 go south            (Dropship -> Storage)
 go east             (Storage -> Laboratory)
@@ -57,20 +55,17 @@ call
 
 Then type any name at the eject prompt. The game ends.
 
-
 OTHER COMMANDS
   help        lists the command words
   inventory   shows what you are carrying
   quit        exits the game
-
 
 MAP (all 16 rooms and their exits)
 
 Dropship        south -> Storage
 Storage         north -> Dropship, east -> Laboratory, west -> Electrical
 Laboratory      west -> Storage, south -> Upper Decontamination
-Electrical      east -> Storage, west -> Security, south -> Communications,
-                southeast -> Tree
+Electrical      east -> Storage, west -> Security, south -> Communications, southeast -> Tree
 Security        east -> Electrical, south -> Tree
 Tree            northwest -> Electrical, north -> Security, south -> Oxygen
 Oxygen          north -> Tree, south -> Boiler, east -> Weapons
