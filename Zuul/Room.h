@@ -1,11 +1,8 @@
-  // Hassan Fakhry 
+// Hassan Fakhry 
   // Finalized on Sunday Dec 6 2026
   // Zuul game -- Room Class
   // Room.h
-  // Header file for room class
-
-// Room.h
-// A single room in the game: its description and the exits leading out of it.
+  // Header file for room class: a room's description, the exits leading out of it, and the items in it
 
 #ifndef ROOM_H
 #define ROOM_H
