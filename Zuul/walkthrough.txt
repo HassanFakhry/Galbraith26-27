@@ -1,0 +1,85 @@
+POLUS - WALKTHROUGH
+Hassan Fakhry
+
+The goal: deliver all 5 items to their correct rooms, then go to the
+Office and type "call" to start the Emergency Meeting.
+
+Deliveries:
+  medkit       -> Vitals
+  oxygen_tank  -> Boiler
+  keycard      -> Office
+  radio        -> Security
+  wrench       -> Tree
+
+Items start in:
+  medkit       Laboratory
+  oxygen_tank  Oxygen
+  keycard      Admin
+  radio        Communications
+  wrench       Electrical
+
+You start in the Dropship.
+
+
+FULL WINNING SEQUENCE
+Type these commands in this order. Comments on the right are not typed.
+
+go south            (Dropship -> Storage)
+go east             (Storage -> Laboratory)
+take medkit
+go west             (Laboratory -> Storage)
+go west             (Storage -> Electrical)
+take wrench
+go southeast        (Electrical -> Tree)
+drop wrench         1/5
+go south            (Tree -> Oxygen)
+take oxygen_tank
+go south            (Oxygen -> Boiler)
+drop oxygen_tank    2/5
+go north            (Boiler -> Oxygen)
+go east             (Oxygen -> Weapons)
+go north            (Weapons -> Communications)
+take radio
+go north            (Communications -> Electrical)
+go west             (Electrical -> Security)
+drop radio          3/5
+go east             (Security -> Electrical)
+go south            (Electrical -> Communications)
+go south            (Communications -> Weapons)
+go east             (Weapons -> Admin)
+take keycard
+go north            (Admin -> Office)
+drop keycard        4/5
+go east             (Office -> Vitals)
+drop medkit         5/5
+go west             (Vitals -> Office)
+call
+
+Then type any name at the eject prompt. The game ends.
+
+
+OTHER COMMANDS
+  help        lists the command words
+  inventory   shows what you are carrying
+  quit        exits the game
+
+
+MAP (all 16 rooms and their exits)
+
+Dropship        south -> Storage
+Storage         north -> Dropship, east -> Laboratory, west -> Electrical
+Laboratory      west -> Storage, south -> Upper Decontamination
+Electrical      east -> Storage, west -> Security, south -> Communications,
+                southeast -> Tree
+Security        east -> Electrical, south -> Tree
+Tree            northwest -> Electrical, north -> Security, south -> Oxygen
+Oxygen          north -> Tree, south -> Boiler, east -> Weapons
+Boiler          north -> Oxygen
+Weapons         west -> Oxygen, north -> Communications, east -> Admin
+Communications  north -> Electrical, south -> Weapons
+Admin           west -> Weapons, north -> Office, south -> Lower Decontamination
+Office          east -> Vitals, south -> Admin
+Vitals          west -> Office
+Lower Decon.    north -> Admin, east -> Specimen
+Specimen        west -> Lower Decontamination, north -> Upper Decontamination
+Upper Decon.    south -> Specimen, north -> Laboratory
