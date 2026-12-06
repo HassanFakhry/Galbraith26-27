@@ -1,10 +1,15 @@
+  // Hassan Fakhry 
+  // Finalized on Sunday Dec 6 2026
+  // Zuul game -- Main Class
+  // In this game the player needs to find all 5 items by searching the map, drop them in their corresponding goal locations as stated, and then call the emegrency meeting button.
+
 #include <iostream>
 #include "Room.h"
 #include <cstring>
 #include <unistd.h> // had to look this up to find how to run (sleep)
 using namespace std;
 
-int main() {
+int main() { // Welcome message, main
   cout << "Welcome to Polus!\n\n"
         " Your mission is to deliver the items to the correct rooms, then use the call command to commense an Emergency Meeting and vote out the Impostor!\n"
         " - Medkit -> Vitals\n"
@@ -16,6 +21,9 @@ int main() {
     "Type 'help' if you need help." << endl;
 
     bool game = true;
+
+  // This calls the constructor that defines all the rooms descriptions
+  
     Room* dropship = new Room("the Dropship. Ice coats the metal floor and the engines tick as they cool. This is where your mission began.");
     Room* storage = new Room("Storage. Supply crates are stacked in uneven towers. Some are broken open, their contents scattered across the floor.");
     Room* lab = new Room("Laboratory. Benches are covered in strange experiments, broken vials, and scientific equipment.");
@@ -41,6 +49,7 @@ int main() {
     bool radioDone = false;
     bool wrenchDone = false;
 
+  // This sets all the rooms exits in the map using the setexit command in room.cpp
     // dropship
     dropship->setExit("south", storage);
     storage->setExit("north", dropship);
@@ -107,8 +116,13 @@ int main() {
 
     char direction[100];
     char command[100];
+
+  // Now we finally get into the main-game loop,
   
     while (game) {
+
+      // this runs everytime and tells the user where they are, and what exits are available to them, as well as reminding them what items they have in their current room.
+      
         cout << "You are in " << currentRoom -> getDescription() << endl;
         currentRoom->getAllExits();   
         cout << endl;
@@ -118,11 +132,13 @@ int main() {
 
         cout << " <<<< " << endl;
         cin >> command;
+
+      // it prompts them to type in a command, and we split it with cin, since cin only takes until white space.
       
-        if (strcmp(command, "QUIT") == 0) {
+        if (strcmp(command, "QUIT") == 0) { // if they say quit, then the game is false,
             game = false;
         }
-        else if (strcmp(command, "go") == 0) {
+        else if (strcmp(command, "go") == 0) { // if they go, we take in their direction, and set the exit to that with roomclass,
             char direction[100];
             cin >> direction;
 
@@ -130,15 +146,15 @@ int main() {
             Room* next = currentRoom->getExit(direction);
     
             if (next == NULL) {
-                cout << "There is no door!" << endl;
+                cout << "There is no door!" << endl; // if when we grab their direction, it returns null (meaning no door) we tell them its null.
             }
             else {
-                currentRoom = next;
+                currentRoom = next; // otherwise we go there
             }
         
         }
 
-        else if (strcmp(command, "help") == 0) {
+        else if (strcmp(command, "help") == 0) { // js print statements to help them if they get confused
             cout << "You are lost. You are alone. You wander" << endl;
             cout << "around the Polus.." << endl;
             cout << endl;
@@ -153,7 +169,7 @@ int main() {
               
         }
 
-        else if (strcmp(command, "take") == 0) {
+        else if (strcmp(command, "take") == 0) { // take the item on the floor, and stash into the inventory vector unless the room doesn't have it, then it tells them there is no item.
             char currentItem[50];
             cin >> currentItem;
 
@@ -176,7 +192,7 @@ int main() {
             }
         }
         
-        else if (strcmp(command, "drop") == 0) {
+        else if (strcmp(command, "drop") == 0) { // reverse of the take, if they dont have in inventory, then they cant drop, otherwise they can.
             char currentItem[50];
             cin >> currentItem;
             bool found = false;
@@ -194,9 +210,7 @@ int main() {
                 // I honestly care more about code working and I use structs/classes once its irrational to keep going multple multiple times if its like 100 times, 
                 // But is it not more time effective to js copy the same code only five times than make a struct?
                 // So yeah, repeated.
-
-
-
+              // But anyway, this is the main objective of the game, to drop these 5 things into their designated rooms.
             }
 
             
@@ -232,7 +246,7 @@ int main() {
                     cout << "Nice! You delivered the Wrench! " << tasksDone << "/5 tasks completed!" << endl;
                 }
 
-                if (tasksDone == 5) {
+                if (tasksDone == 5) { // Once all 5 are done, it tells the user to go to the office.
                     cout << "All tasks completed, go to the Office now, and call the button to vote out the Impostor!" << endl;
                 }
             }
@@ -240,6 +254,7 @@ int main() {
             
         }
 
+        // this shows htem their inventory
         else if (strcmp(command, "inventory") == 0) {
             if (inventory.size() == 0 ) {
                 cout << "You have no items" << endl;
@@ -251,6 +266,8 @@ int main() {
                 }
             }
         }
+
+          // The final call of the game, where if they have all pre-reqs, it runs the final game command and ends the game.
 
         else if (strcmp(command, "call") == 0) {
             if (currentRoom == office && tasksDone == 5) {
@@ -290,18 +307,11 @@ int main() {
             }
         }
 
-        else {
+        else { // if they didnt type a valid command, tell them
           cout << "invalid command" << endl;
-          cout << "(debugging, make sure u type with proper capitalization, as there is no fix rn" << endl;
         }
 
         cout << " <<<< " << endl;
-
-
-
     }
-
-    
     return 0;
-
 }
