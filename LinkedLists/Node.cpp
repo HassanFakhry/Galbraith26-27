@@ -8,3 +8,11 @@ Node::Node(Student* newStudent) {
 Student* Node::getStudent() {
   return student;
 }
+
+Node* Node::getNext() {
+  return next;
+}
+
+void Node::setNext(Node* newNext) {
+  next = newNext;
+}
