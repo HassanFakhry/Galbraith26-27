@@ -18,6 +18,8 @@ int main() {
   n1 -> setNext(n2);
   cout << n2 << endl;
   cout << n1->getNext() << endl;
+  delete n1;
+  delete n2;
   cout << "Deleted both nodes" << endl;
 
   return 0;
