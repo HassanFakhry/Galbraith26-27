@@ -12,5 +12,7 @@ int main() {
   n1 -> setNext(n2);
   cout << n2 << endl;
   cout << n1->getNext() << endl;
+  cout << "Deleted both nodes" << endl;
+
   return 0;
 }

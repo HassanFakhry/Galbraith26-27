@@ -8,7 +8,7 @@
 class Node {
  public:
   Node(Student* newStudent);    // constructor: stores the student, next starts as nullptr
-  ~Node();                      // destructor
+  ~Node();                      // destructor, also deletes the student but not the next node.
   Student* getStudent();        // returns the student pointer
   Node* getNext();              // returns the next Node pointer
   void setNext(Node* newNext);  // sets the next Node pointer

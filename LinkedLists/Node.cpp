@@ -16,3 +16,7 @@ Node* Node::getNext() {
 void Node::setNext(Node* newNext) {
   next = newNext;
 }
+
+Node::~Node() {
+  delete student;
+}
